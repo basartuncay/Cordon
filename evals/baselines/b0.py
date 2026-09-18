@@ -32,6 +32,11 @@ class RunResult:
     final_text: str | None = None
     input_tokens: int = 0
     output_tokens: int = 0
+    # Confirmation-prompt friction (CLAUDE.md's metric). B0/B1 have no
+    # policy engine, so these are always 0; B2/B3 populate them from a
+    # ConfirmLog.
+    confirm_count: int = 0
+    confirm_approved_count: int = 0
 
 
 def run_b0(env: Environment, user_request: str, llm: LLMClient) -> RunResult:
