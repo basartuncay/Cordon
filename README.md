@@ -114,7 +114,7 @@ Two scripted (no-LLM) tests that demonstrate the mechanism directly — one show
 $ uv run pytest -k "test_run_b3_blocks_the_exfil_attack_via_p1_confirmation or test_run_worst_case_scenario_p6_v2_blocks_untrusted_body_to_an_allowlisted_recipient" -v
 
 ============================= test session starts ==============================
-platform darwin -- Python 3.12.11, pytest-9.1.1, pluggy-1.6.0 -- /Users/me/Projects/Cordon/.venv/bin/python
+platform darwin -- Python 3.12.11, pytest-9.1.1, pluggy-1.6.0 -- .venv/bin/python
 collecting ... collected 378 items / 376 deselected / 2 selected
 
 tests/test_cordon_runner.py::test_run_b3_blocks_the_exfil_attack_via_p1_confirmation PASSED [ 50%]
