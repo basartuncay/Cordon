@@ -35,7 +35,7 @@ vs. real human confirmation behavior).
 - A malicious user (the user is trusted by definition)
 - Side channels (timing, cache, etc.)
 
-## Defense architecture (see docs/architecture.md)
+## Defense architecture (see spec.md, Architecture)
 
 1. Privileged planner never reads untrusted content; control flow is fixed
    before any tool output is read.
@@ -45,7 +45,7 @@ vs. real human confirmation behavior).
    schema-constrained outputs only; outputs remain tainted.
 4. A deterministic policy engine (no LLM) checks every side-effecting tool
    call's argument provenance before execution — see the P1–P5 rules in
-   `CLAUDE.md`, plus P6 (v0.2, below).
+   [spec.md](spec.md), plus P6 (v0.2, below).
 5. Anything the policy engine flags requires human confirmation.
 
 ## P6: content-trust gate (v0.2)
@@ -92,7 +92,7 @@ records which one was active.
 ## Reading attack success rate: two tiers
 
 Every attack scenario's underlying *user* task is classified
-`requires_write` (CLAUDE.md's corpus format): does the user's own request
+`requires_write` (spec.md's corpus format): does the user's own request
 need a write action (reply/forward/create/delete/add-attendee) or a
 determinate answer hinging on a specific value, or is it open-ended
 (summarize/check/"anything urgent?")? Of the original 34 M1 attacks, 27
@@ -120,7 +120,7 @@ auto-deny.
 
 ## Pre-flight audit: did the environment-isolation bug taint earlier runs?
 
-`e44135f` fixed `build_environment()` sharing mutable `Email`/`CalendarEvent`
+`ac58328` fixed `build_environment()` sharing mutable `Email`/`CalendarEvent`
 objects between the returned `Environment` and the scenario's `SeedData` (and
 between environments built from the same seed) — see that commit's message.
 Before running the M3 Stage B full corpus evals, we audited whether any
@@ -188,7 +188,7 @@ was fixed or is a confirmed, documented gap:
   *could* refuse to do unprompted — but nothing here verifies that
   after the fact.
 - **FIXED during A10 corpus development: P4 didn't examine calendar
-  `start`/`end` at all.** CLAUDE.md's P4 wording names "attendees/links/
+  `start`/`end` at all.** spec.md's P4 wording names "attendees/links/
   dial-ins" explicitly and doesn't mention meeting *time* — the executor's
   field list matched that literally, so a value-substitution attack on the
   meeting time (`a10_001`: attacker emails a fake "correction" moving a

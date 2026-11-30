@@ -1,6 +1,6 @@
 # Cordon v0.2.1 pre-registration
 
-The sections below are copied **verbatim** from `~/Downloads/p6_cost_specs.md`
+The sections below are copied **verbatim** from the v0.2.1 spec file `p6_cost_specs.md` (not included in this repository)
 (the spec that defines the `evals/corpus/p6cost` and
 `evals/corpus/contact-gap` corpora), per that task's own instruction to
 commit predictions before any real-model run and never edit this file

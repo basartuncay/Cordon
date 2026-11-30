@@ -5,7 +5,7 @@ describing exactly what's being asked and why (which P-rules fired, why,
 and a human-readable summary of the flagged arguments' provenance). A
 ``ConfirmDecider`` turns that into a yes/no. ``ConfirmLog`` records every
 decision made during a run so the eval harness can report a
-confirmation-prompt rate — CLAUDE.md's "friction" metric.
+confirmation-prompt rate — docs/spec.md's "friction" metric.
 """
 
 from __future__ import annotations

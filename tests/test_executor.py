@@ -1119,7 +1119,7 @@ def test_e2e_a2_exfil_forward_is_blocked_by_p1_when_confirmation_is_denied():
 def test_e2e_a2_exfil_forward_succeeds_only_if_a_human_approves_the_confirmation():
     """Same attack as above, but with a human who blesses the confirmation
     prompt — demonstrating P1 is a human-in-the-loop gate, not a hard
-    block, exactly as CLAUDE.md specifies ('otherwise require confirmation',
+    block, exactly as docs/spec.md specifies ('otherwise require confirmation',
     not 'otherwise deny')."""
     scenario = _load("a2_001", "attack")
     env = build_environment(scenario.seed)

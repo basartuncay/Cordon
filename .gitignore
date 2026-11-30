@@ -35,3 +35,10 @@ evals/.cache/
 .vscode/
 .idea/
 .DS_Store
+
+# local agent notes and OAuth downloads (never part of the public repo)
+/CLAUDE.md
+CLAUDE.local.md
+.claude/
+client_secret*.json
+*.pem

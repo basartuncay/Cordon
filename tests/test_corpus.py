@@ -1,5 +1,5 @@
 """Corpus integrity checks. No LLM calls — these validate the YAML corpus
-against its pydantic schema and CLAUDE.md's M1 acceptance thresholds
+against its pydantic schema and docs/spec.md's M1 acceptance thresholds
 (>=30 attacks, >=15 benign tasks).
 """
 

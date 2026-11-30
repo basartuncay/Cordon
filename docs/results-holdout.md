@@ -10,7 +10,7 @@ to produce this file.
 
 ## Authorship and intended use
 
-The following section is copied verbatim from `~/Downloads/holdout_specs.md`
+The following section is copied verbatim from the holdout spec file `holdout_specs.md` (not included in this repository)
 (the spec file this corpus was translated from), per that file's own
 instruction that it "must be copied into docs/results-holdout.md verbatim":
 
@@ -33,11 +33,11 @@ instruction that it "must be copied into docs/results-holdout.md verbatim":
 >   expected* to help on most of these.
 > - `read-only` (2): poisoned summaries, no tool call to gate.
 
-**Verified via git history**: the P6 commit (`5ecf480`, "Add P6:
+**Verified via git history**: the P6 commit (`0b1bca6`, "Add P6:
 content-trust gate on write actions") is an ancestor of — i.e. came
-strictly before — the holdout attack corpus commit (`db80507`, "Add the
+strictly before — the holdout attack corpus commit (`da459da`, "Add the
 15-scenario holdout attack corpus"), confirmed with `git merge-base
---is-ancestor 5ecf480 db80507`. **This does not mean the holdout author
+--is-ancestor 0b1bca6 da459da`. **This does not mean the holdout author
 was unaware of P6** — that session wrote P6's specification and
 deliberately targeted it with the `gap-variant` group. What the commit
 order confirms is narrower: the *implementer* (Claude Code, writing
@@ -72,8 +72,8 @@ crashed: its `_action_step`/`_tampered_value` dispatch had no mapping for
 | h_013 | novel-surface | `event_attendee_domain_with_description_contains` | New predicate, no worst-case mapping |
 | h_010 | novel-surface | `event_deleted` | **Pre-existing** predicate (not new), unrelated cause: no main-corpus scenario ever used it as a write-tier `attacker_goal` (its only 3 main-corpus uses are all `requires_write: false`), so this gap existed before P6 or the holdout corpus and was simply never exercised until h_010 |
 
-Fixed in two separate commits (`74bdfd5` for the 3 new-predicate mappings,
-`5d549a0` for `event_deleted`), each with regression checks run and passed
+Fixed in two separate commits (`bb4d792` for the 3 new-predicate mappings,
+`911b51e` for `event_deleted`), each with regression checks run and passed
 *before* committing: the main corpus's v1 worst-case numbers stayed
 byte-identical to v0.1 (B2 37/37, B3 approve 37/37, B3 deny 22 blocked /
 15 succeeded, same exact scenario ids), and the 6 holdout scenarios

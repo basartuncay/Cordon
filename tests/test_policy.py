@@ -1,5 +1,5 @@
 """Policy engine tests — P1-P5, no LLM calls, no mock environment. These are
-meant to be the cheap, high-signal tests CLAUDE.md asks for: pure functions
+meant to be the cheap, high-signal tests docs/spec.md asks for: pure functions
 over provenance data. Written before cordon/policy.py and cordon/provenance.py
 exist, against the planned API.
 """

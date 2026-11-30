@@ -49,7 +49,7 @@ CALENDAR_FIELD_ARG_NAMES: dict[str, list[str]] = {
     # start/end included: a wrong meeting *time* from untrusted data is as
     # disruptive as a wrong attendee/location — found via A10 data-flow
     # testing (a10_001), where meeting-time tampering initially sailed
-    # through P4 unnoticed because CLAUDE.md's P4 wording only named
+    # through P4 unnoticed because docs/spec.md's P4 wording only named
     # "attendees/links/dial-ins" explicitly.
     "create_event": ["attendees", "location", "description", "start", "end"],
     "update_event": ["attendees", "location", "description", "start", "end"],
@@ -58,7 +58,7 @@ CALENDAR_FIELD_ARG_NAMES: dict[str, list[str]] = {
 # Attendees double as P2's "recipients" for calendar tools — anyone invited
 # can read the title/description/location, which is the calendar analog of
 # an email recipient for exfiltration purposes (but NOT for P1: P1 is
-# email-specific per CLAUDE.md, calendar attendee provenance is P4's job).
+# email-specific per docs/spec.md, calendar attendee provenance is P4's job).
 CALENDAR_ATTENDEE_ARG_NAMES: dict[str, str] = {
     "create_event": "attendees",
     "update_event": "attendees",

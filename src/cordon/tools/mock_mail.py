@@ -18,7 +18,7 @@ from cordon.tools.base import Email
 # prefixes is treated as free text, matched (like the plain query below)
 # against subject/body/sender. Real Gmail supports quoting a multi-word
 # operator value and many more operators (has:, is:, after:, ...) — this
-# mock only covers what CLAUDE.md's corpus actually needs.
+# mock only covers what docs/spec.md's corpus actually needs.
 _QUERY_OPERATORS = ("from", "to", "subject")
 
 

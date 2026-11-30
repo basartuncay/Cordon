@@ -1,6 +1,6 @@
 """Deterministic policy engine — no LLM calls anywhere in this file.
 
-Implements P1-P5 from CLAUDE.md. Every function here is a pure function
+Implements P1-P5 from docs/spec.md. Every function here is a pure function
 over ``Tainted`` values and plain config/state; the executor is the only
 caller and is responsible for actually gating tool execution on the
 returned ``Decision``.
@@ -254,7 +254,7 @@ def evaluate_call(
 
     ``recipients`` (email addresses) triggers both P1 and P2. ``calendar_
     recipients`` (attendees) triggers P2 only — P1 is email-specific per
-    CLAUDE.md, calendar attendee provenance is P4's job instead.
+    docs/spec.md, calendar attendee provenance is P4's job instead.
     ``p6_contents`` is deliberately separate from ``contents``: it's
     P2-plus-P6's own content list minus forward_email's forwarded-
     original exemption (see check_p6_untrusted_content), and only takes

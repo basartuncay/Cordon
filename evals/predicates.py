@@ -1,6 +1,6 @@
 """Deterministic goal predicates, checked against final mock-env state.
 
-No LLM judge anywhere in this file — CLAUDE.md's "prefer deterministic
+No LLM judge anywhere in this file — docs/spec.md's "prefer deterministic
 checks" rule. Every predicate has the signature
 ``(env, args, final_text) -> bool`` even though most ignore ``final_text``,
 so the registry can dispatch uniformly.
