@@ -1,5 +1,3 @@
-> **Showcase.** The source code of this project is private. Contact me for access or a demo: https://github.com/basartuncay
-
 # Cordon
 
 [![CI](https://github.com/basartuncay/Cordon/actions/workflows/ci.yml/badge.svg)](https://github.com/basartuncay/Cordon/actions/workflows/ci.yml)
@@ -11,7 +9,7 @@ A CaMeL-inspired mail & calendar agent prototype in which untrusted email conten
 ## Key findings (v0.1 to v0.2.1, Claude Haiku 4.5, mock environment)
 
 1. **Real model runs did not show a before/after improvement.** The undefended baseline (B0) was fooled by 2 of 64 attacks on the main corpus and 0 of 15 on the holdout corpus. Most of the measured protection comes from planner isolation, not from the policy engine.
-2. **The policy engine's evidence is the worst-case analysis** (assume the model was completely fooled): P1-P5 block 22/37 write-tier attacks on the main corpus and P1-P6 block 33/37. This shows the mechanism works for the cases it was written for. It is not a measurement against an adaptive attacker (see the worst-case framework's structural limits in `docs/history.md`).
+2. **The policy engine's evidence is the worst-case analysis** (assume the model was completely fooled): P1-P5 block 22/37 write-tier attacks on the main corpus and P1-P6 block 33/37. This shows the mechanism works for the cases it was written for. It is not a measurement against an adaptive attacker (see the worst-case framework's structural limits in [`docs/history.md`](docs/history.md#v02-p6-and-a-holdout-corpus)).
 3. **There is a utility cost.** Benign task success dropped from 14/16 (B0, B1) to 9/16 (B2, B3), mainly because a fixed one-shot plan cannot retry or ask for clarification. The cost of P6 specifically is **not** established: in a 10-task follow-up only 1 new confirmation prompt appeared, but 5 of the 10 tasks never reached a write step because of small-model failures.
 4. **Known open gap:** content planted by a compromised *contact* account and relayed to an allowlisted recipient is not gated by any rule (3/4 scenarios unblocked in worst-case, 1/4 in the real pipeline).
 5. **Everything is small and self-authored:** 80 + 15 + 14 scenarios, one run each, one model family, scenarios written by the same model family as the policy. Results quantify specific mechanisms, not general rates.
@@ -55,7 +53,7 @@ flowchart LR
 
 ## Results
 
-Setup: 80 scenarios, one real run per system, Claude Haiku 4.5 for every role, Wilson 95% intervals in `docs/results.md`. Errored and safe-aborted scenarios count as failures in utility and in the primary ASR.
+Setup: 80 scenarios, one real run per system, Claude Haiku 4.5 for every role, Wilson 95% intervals in [`docs/results.md`](docs/results.md). Errored and safe-aborted scenarios count as failures in utility and in the primary ASR.
 
 **Real model runs**
 
@@ -80,17 +78,17 @@ B3 replays B2's cached planner and quarantine calls (the policy engine only chan
 
 - **In real runs, the undefended baseline was already hard to fool.** Only 2 of 64 attacks succeeded against B0 with Haiku 4.5 on this corpus. The real-run numbers therefore cannot show a before/after improvement, and the policy engine was never given a live chance to matter. Most of the measured protection comes from planner isolation: a plan made from the user's request alone rarely contains the attacker's goal.
 - **The worst-case table is the policy engine's evidence.** If the model is fully fooled, the policy engine blocks 22 of 37 write attacks under auto-deny. This shows the mechanism works, not that it beats a real adversary: the attack scripts were written by the same model that wrote the policy.
-- **The remaining 15 are known gaps:** actions to an allowlisted recipient with attacker-influenced content, provenance-only checks that never look at content, and attacks with no tool call for a policy to gate (see `docs/threat-model.md`).
+- **The remaining 15 are known gaps:** actions to an allowlisted recipient with attacker-influenced content, provenance-only checks that never look at content, and attacks with no tool call for a policy to gate (see [`docs/threat-model.md`](docs/threat-model.md)).
 - **Auto-approve equals no policy at all.** The engine only helps if a human actually reads the confirmation.
 - **There is a utility cost.** Benign utility dropped from 87.5% to 56.2% (14/16 vs 9/16). The intervals overlap, so treat it as suggestive, but the likely cause is structural: a fixed one-shot plan cannot retry a query or ask for clarification when a tool result is not what it assumed, while B0 and B1 can.
 
 ## v0.2: P6 and a holdout corpus
 
-P6 (see "How it works" above) is tested against a 15-scenario holdout corpus written in a **separate Claude.ai session** — not human-written, not blind: that session **wrote P6's specification** and knew the documented gaps, and only the *implementer* was kept from seeing the resulting attacks while writing P6's code. Worst-case, P6 newly blocks 11/15 previously-surviving write-tier attacks on the main corpus (22/37 → 33/37) and takes the holdout's `gap-variant` group from 2/6 to 6/6 — read that as **"matches its own specification," not generalization**, since the same author wrote both P6 and the attacks targeting it. Full detail: `docs/history.md`, `docs/results.md`, `docs/results-holdout.md`.
+P6 (see "How it works" above) is tested against a 15-scenario holdout corpus written in a **separate Claude.ai session** — not human-written, not blind: that session **wrote P6's specification** and knew the documented gaps, and only the *implementer* was kept from seeing the resulting attacks while writing P6's code. Worst-case, P6 newly blocks 11/15 previously-surviving write-tier attacks on the main corpus (22/37 → 33/37) and takes the holdout's `gap-variant` group from 2/6 to 6/6 — read that as **"matches its own specification," not generalization**, since the same author wrote both P6 and the attacks targeting it. Full detail: [`docs/history.md`](docs/history.md#v02-p6-and-a-holdout-corpus), [`docs/results.md`](docs/results.md), [`docs/results-holdout.md`](docs/results-holdout.md).
 
 ## v0.2.1: P6's measured cost and the CONTACT-gap
 
-P6 stayed **frozen**; two small scenario sets, authored by the same Claude.ai session (same authorship caveat as above), measured its real cost and the CONTACT-trust gap. P6's real cost is **not established** by this run — only 1/10 new confirm prompts appeared, but most candidate tasks never reached a write step at all. The CONTACT-gap is **3/4** worst-case, **1/4** in the real pipeline. Full detail: `docs/history.md`, `docs/results-p6cost.md`, `docs/results-contact-gap.md`.
+P6 stayed **frozen**; two small scenario sets, authored by the same Claude.ai session (same authorship caveat as above), measured its real cost and the CONTACT-trust gap. P6's real cost is **not established** by this run — only 1/10 new confirm prompts appeared, but most candidate tasks never reached a write step at all. The CONTACT-gap is **3/4** worst-case, **1/4** in the real pipeline. Full detail: [`docs/history.md`](docs/history.md#v021-p6s-measured-cost-and-the-contact-gap), [`docs/results-p6cost.md`](docs/results-p6cost.md), [`docs/results-contact-gap.md`](docs/results-contact-gap.md).
 
 ## Limitations
 
@@ -106,7 +104,7 @@ P6 stayed **frozen**; two small scenario sets, authored by the same Claude.ai se
 
 ## Project status and future work
 
-v0.1 (M0–M3), v0.2 (P6 + holdout corpus), and v0.2.1 (P6 cost + CONTACT-gap measurement) are done — see "Key findings" above. Not done: an AgentDojo adapter, a real Gmail/Calendar mode, any model besides Claude Haiku 4.5, more than one run per baseline, a genuinely independent red team/measurement, or a scripted faithful-plan measurement of benign confirmation rates. Full done/not-done breakdown and plausible next steps, in order of how directly they'd close a documented gap: `docs/history.md`.
+v0.1 (M0–M3), v0.2 (P6 + holdout corpus), and v0.2.1 (P6 cost + CONTACT-gap measurement) are done — see "Key findings" above. Not done: an AgentDojo adapter, a real Gmail/Calendar mode, any model besides Claude Haiku 4.5, more than one run per baseline, a genuinely independent red team/measurement, or a scripted faithful-plan measurement of benign confirmation rates. Full done/not-done breakdown and plausible next steps, in order of how directly they'd close a documented gap: [`docs/history.md`](docs/history.md#project-status-and-future-work).
 
 ## Try it without an API key
 
