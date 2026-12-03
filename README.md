@@ -174,6 +174,10 @@ docs/         threat-model.md, history.md, results.md, results-holdout.md, resul
               results-contact-gap.md, preregistration-v0.2.1.md, results-data/ (source JSONs)
 ```
 
+## Feedback
+
+If this was useful to you, a ⭐ on GitHub helps others find it. Bug reports, questions and results that disagree with mine are welcome as [issues](https://github.com/basartuncay/Cordon/issues).
+
 ## License
 
 MIT
